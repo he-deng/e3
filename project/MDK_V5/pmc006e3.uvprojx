@@ -423,6 +423,16 @@
               <FileType>1</FileType>
               <FilePath>..\src\wk_gpio.c</FilePath>
             </File>
+            <File>
+              <FileName>at32_esc_hw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\at32_esc_hw.c</FilePath>
+            </File>
+            <File>
+              <FileName>cia402appl.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\cia402appl.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

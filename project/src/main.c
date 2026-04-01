@@ -31,6 +31,11 @@
 #include "wk_tmr.h"
 #include "wk_gpio.h"
 #include "wk_system.h"
+#include "ecatappl.h"
+#include "cia402appl.h"
+#include "ecat_def.h"
+#include "applInterface.h"
+#include "coeappl.h"
 
 /* private includes ----------------------------------------------------------*/
 /* add user code begin private includes */
@@ -105,14 +110,19 @@ int main(void)
   wk_tmr7_init();
 
   /* add user code begin 2 */
+  MainInit();        // 协议栈内部会调用 CiA402_Init() 等
 
+  CiA402_Init();
+    // 4. 允许协议栈运行标志
+  APPL_GenerateMapping(&nPdInputSize,&nPdOutputSize);
+  bRunApplication = TRUE;
 
   /* add user code end 2 */
 
   while(1)
   {
     /* add user code begin 3 */
-
+    MainLoop();
     /* add user code end 3 */
   }
 }

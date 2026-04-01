@@ -39,3 +39,7 @@
 .\objects\at32f435_437_int.o: ..\..\libraries\drivers\inc\at32f435_437_emac.h
 .\objects\at32f435_437_int.o: ..\..\libraries\drivers\inc\at32f435_437_dvp.h
 .\objects\at32f435_437_int.o: ..\..\libraries\drivers\inc\at32f435_437_usb.h
+.\objects\at32f435_437_int.o: ..\inc\at32_esc_hw.h
+.\objects\at32f435_437_int.o: ..\SSC_402\ecat_def.h
+.\objects\at32f435_437_int.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\at32f435_437_int.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

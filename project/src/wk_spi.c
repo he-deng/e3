@@ -54,7 +54,7 @@ void wk_spi2_init(void)
 
   /* configure the SCK pin */
   gpio_pin_mux_config(GPIOB, GPIO_PINS_SOURCE13, GPIO_MUX_5);
-  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;
+  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
   gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
   gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
   gpio_init_struct.gpio_pins = GPIO_PINS_13;
@@ -63,7 +63,7 @@ void wk_spi2_init(void)
 
   /* configure the MISO pin */
   gpio_pin_mux_config(GPIOB, GPIO_PINS_SOURCE14, GPIO_MUX_5);
-  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;
+  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
   gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
   gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
   gpio_init_struct.gpio_pins = GPIO_PINS_14;
@@ -72,7 +72,7 @@ void wk_spi2_init(void)
 
   /* configure the MOSI pin */
   gpio_pin_mux_config(GPIOB, GPIO_PINS_SOURCE15, GPIO_MUX_5);
-  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_MODERATE;
+  gpio_init_struct.gpio_drive_strength = GPIO_DRIVE_STRENGTH_STRONGER;
   gpio_init_struct.gpio_out_type = GPIO_OUTPUT_PUSH_PULL;
   gpio_init_struct.gpio_mode = GPIO_MODE_MUX;
   gpio_init_struct.gpio_pins = GPIO_PINS_15;
@@ -85,8 +85,8 @@ void wk_spi2_init(void)
   spi_init_struct.frame_bit_num = SPI_FRAME_8BIT;
   spi_init_struct.first_bit_transmission = SPI_FIRST_BIT_MSB;
   spi_init_struct.mclk_freq_division = SPI_MCLK_DIV_4;
-  spi_init_struct.clock_polarity = SPI_CLOCK_POLARITY_LOW;
-  spi_init_struct.clock_phase = SPI_CLOCK_PHASE_1EDGE;
+  spi_init_struct.clock_polarity = SPI_CLOCK_POLARITY_HIGH;
+  spi_init_struct.clock_phase = SPI_CLOCK_PHASE_2EDGE;
   spi_init_struct.cs_mode_selection = SPI_CS_SOFTWARE_MODE;
   spi_init(SPI2, &spi_init_struct);
 
@@ -102,5 +102,12 @@ void wk_spi2_init(void)
 }
 
 /* add user code begin 1 */
-
+uint8_t spi_read_write_byte(uint8_t tx_data)
+{
+    while(spi_i2s_flag_get(ESC_SPI, SPI_I2S_TDBE_FLAG) == RESET);
+    spi_i2s_data_transmit(ESC_SPI, tx_data);
+    
+    while(spi_i2s_flag_get(ESC_SPI, SPI_I2S_RDBF_FLAG) == RESET);
+    return (uint8_t)spi_i2s_data_receive(ESC_SPI);
+}
 /* add user code end 1 */

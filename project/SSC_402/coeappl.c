@@ -118,10 +118,10 @@ V4.00 ECAT 1: The handling of the Sync Manager Parameter was included according 
 
 #define _OBJD_
 /*Add Application specific Objects*/
-//#include "cia402appl.h"
+#include "cia402appl.h"
 #undef _OBJD_
 
-//#include "cf11xx_device_hwinit.h"
+#include "at32_esc_hw.h"
 /*-----------------------------------------------------------------------------------------
 ------
 ------    Backup Parameter

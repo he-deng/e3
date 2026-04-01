@@ -51,7 +51,7 @@ V4.30 : create file (state machine; handling state transition options; input fee
 #include "cia402appl.h"
 #undef _CiA402_
 
-#include "cf11xx_device_hwinit.h"
+#include "at32_esc_hw.h"
 #include "stdlib.h"
 /*--------------------------------------------------------------------------------------
 ------
@@ -1450,40 +1450,6 @@ void APPL_Application(void)
     }
 }
 
-
-/////////////////////////////////////////////////////////////////////////////////////////
-/**
-
- \brief    This is the main function
-
-*////////////////////////////////////////////////////////////////////////////////////////
-int main(void)
-{
-    /* initialize the Hardware and the EtherCAT Slave Controller */
-    HW_Init();
-
-    MainInit();
-
-    /*Initialize Axes structures*/
-    CiA402_Init();
-
-    /*Create basic mapping*/
-    APPL_GenerateMapping(&nPdInputSize,&nPdOutputSize);
-    
-    //MOTOR_Init();
-    
-    bRunApplication = TRUE;
-    do
-    {
-        MainLoop();
-
-    } while (bRunApplication == TRUE);
-
-    CiA402_DeallocateAxis();
-
-    HW_Release();
-    return 0;
-}
 
 /** @} */
 

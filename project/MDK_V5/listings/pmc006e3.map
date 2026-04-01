@@ -10,9 +10,9 @@ Section Cross References
     at32f435_437_int.o(i.EXINT1_IRQHandler) refers to at32f435_437_exint.o(i.exint_flag_clear) for exint_flag_clear
     at32f435_437_int.o(i.EXINT9_5_IRQHandler) refers to at32f435_437_exint.o(i.exint_interrupt_flag_get) for exint_interrupt_flag_get
     at32f435_437_int.o(i.EXINT9_5_IRQHandler) refers to at32f435_437_exint.o(i.exint_flag_clear) for exint_flag_clear
-    at32f435_437_int.o(i.EXINT9_5_IRQHandler) refers to ecatappl.o(i.PDI_Isr) for PDI_Isr
     at32f435_437_int.o(i.TMR7_GLOBAL_IRQHandler) refers to at32f435_437_tmr.o(i.tmr_interrupt_flag_get) for tmr_interrupt_flag_get
     at32f435_437_int.o(i.TMR7_GLOBAL_IRQHandler) refers to at32f435_437_tmr.o(i.tmr_flag_clear) for tmr_flag_clear
+    at32f435_437_int.o(i.TMR7_GLOBAL_IRQHandler) refers to at32_esc_hw.o(.data) for HW_EcatTimer
     at32f435_437_wk_config.o(i.wk_nvic_config) refers to at32f435_437_misc.o(i.nvic_priority_group_config) for nvic_priority_group_config
     at32f435_437_wk_config.o(i.wk_nvic_config) refers to at32f435_437_wk_config.o(i.__NVIC_GetPriorityGrouping) for __NVIC_GetPriorityGrouping
     at32f435_437_wk_config.o(i.wk_nvic_config) refers to at32f435_437_wk_config.o(i.NVIC_EncodePriority) for NVIC_EncodePriority
@@ -39,6 +39,12 @@ Section Cross References
     main.o(i.main) refers to wk_spi.o(i.wk_spi2_init) for wk_spi2_init
     main.o(i.main) refers to wk_exint.o(i.wk_exint_config) for wk_exint_config
     main.o(i.main) refers to wk_tmr.o(i.wk_tmr7_init) for wk_tmr7_init
+    main.o(i.main) refers to ecatappl.o(i.MainInit) for MainInit
+    main.o(i.main) refers to cia402appl.o(i.CiA402_Init) for CiA402_Init
+    main.o(i.main) refers to cia402appl.o(i.APPL_GenerateMapping) for APPL_GenerateMapping
+    main.o(i.main) refers to ecatappl.o(i.MainLoop) for MainLoop
+    main.o(i.main) refers to ecatslv.o(.data) for nPdOutputSize
+    main.o(i.main) refers to ecatappl.o(.data) for bRunApplication
     wk_system.o(i.wk_delay_ms) refers to wk_system.o(i.wk_delay_us) for wk_delay_us
     wk_system.o(i.wk_delay_us) refers to wk_system.o(.data) for ticks_count_us
     wk_system.o(i.wk_timebase_init) refers to at32f435_437_crm.o(i.crm_clocks_freq_get) for crm_clocks_freq_get
@@ -49,6 +55,9 @@ Section Cross References
     wk_exint.o(i.wk_exint_config) refers to at32f435_437_scfg.o(i.scfg_exint_line_config) for scfg_exint_line_config
     wk_exint.o(i.wk_exint_config) refers to at32f435_437_exint.o(i.exint_default_para_init) for exint_default_para_init
     wk_exint.o(i.wk_exint_config) refers to at32f435_437_exint.o(i.exint_init) for exint_init
+    wk_spi.o(i.spi_read_write_byte) refers to at32f435_437_spi.o(i.spi_i2s_flag_get) for spi_i2s_flag_get
+    wk_spi.o(i.spi_read_write_byte) refers to at32f435_437_spi.o(i.spi_i2s_data_transmit) for spi_i2s_data_transmit
+    wk_spi.o(i.spi_read_write_byte) refers to at32f435_437_spi.o(i.spi_i2s_data_receive) for spi_i2s_data_receive
     wk_spi.o(i.wk_spi2_init) refers to at32f435_437_gpio.o(i.gpio_default_para_init) for gpio_default_para_init
     wk_spi.o(i.wk_spi2_init) refers to at32f435_437_spi.o(i.spi_default_para_init) for spi_default_para_init
     wk_spi.o(i.wk_spi2_init) refers to at32f435_437_gpio.o(i.gpio_pin_mux_config) for gpio_pin_mux_config
@@ -64,6 +73,56 @@ Section Cross References
     wk_gpio.o(i.wk_gpio_config) refers to at32f435_437_gpio.o(i.gpio_default_para_init) for gpio_default_para_init
     wk_gpio.o(i.wk_gpio_config) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
     wk_gpio.o(i.wk_gpio_config) refers to at32f435_437_gpio.o(i.gpio_init) for gpio_init
+    at32_esc_hw.o(i.HW_ClearTimer) refers to at32_esc_hw.o(.data) for HW_EcatTimer
+    at32_esc_hw.o(i.HW_EscRead) refers to at32f435_437_gpio.o(i.gpio_bits_reset) for gpio_bits_reset
+    at32_esc_hw.o(i.HW_EscRead) refers to wk_spi.o(i.spi_read_write_byte) for spi_read_write_byte
+    at32_esc_hw.o(i.HW_EscRead) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
+    at32_esc_hw.o(i.HW_EscReadIsr) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    at32_esc_hw.o(i.HW_EscWrite) refers to at32f435_437_gpio.o(i.gpio_bits_reset) for gpio_bits_reset
+    at32_esc_hw.o(i.HW_EscWrite) refers to wk_spi.o(i.spi_read_write_byte) for spi_read_write_byte
+    at32_esc_hw.o(i.HW_EscWrite) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
+    at32_esc_hw.o(i.HW_EscWriteIsr) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    at32_esc_hw.o(i.HW_GetTimer) refers to at32_esc_hw.o(.data) for HW_EcatTimer
+    cia402appl.o(i.APPL_Application) refers to cia402appl.o(i.CiA402_Application) for CiA402_Application
+    cia402appl.o(i.APPL_Application) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.APPL_GenerateMapping) refers to coeappl.o(i.COE_AddObjectToDic) for COE_AddObjectToDic
+    cia402appl.o(i.APPL_GenerateMapping) refers to coeappl.o(i.COE_RemoveDicEntry) for COE_RemoveDicEntry
+    cia402appl.o(i.APPL_GenerateMapping) refers to cia402appl.o(.data) for sRxPDOassign
+    cia402appl.o(i.APPL_GenerateMapping) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.APPL_InputMapping) refers to cia402appl.o(.data) for sTxPDOassign
+    cia402appl.o(i.APPL_InputMapping) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.APPL_OutputMapping) refers to cia402appl.o(.data) for sRxPDOassign
+    cia402appl.o(i.APPL_OutputMapping) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.APPL_StartInputHandler) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    cia402appl.o(i.APPL_StartInputHandler) refers to cia402appl.o(.data) for sConfiguredModuleIdentList
+    cia402appl.o(i.APPL_StartInputHandler) refers to ecatslv.o(.data) for bDcSyncActive
+    cia402appl.o(i.APPL_StartInputHandler) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.CiA402_Application) refers to cia402appl.o(i.CiA402_TransitionAction) for CiA402_TransitionAction
+    cia402appl.o(i.CiA402_Application) refers to cia402appl.o(i.CiA402_DummyMotionControl) for CiA402_DummyMotionControl
+    cia402appl.o(i.CiA402_Application) refers to ecatslv.o(.data) for bDcSyncActive
+    cia402appl.o(i.CiA402_DeallocateAxis) refers to coeappl.o(i.COE_RemoveDicEntry) for COE_RemoveDicEntry
+    cia402appl.o(i.CiA402_DeallocateAxis) refers to malloc.o(i.free) for free
+    cia402appl.o(i.CiA402_DeallocateAxis) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.CiA402_DeallocateAxis) refers to ecatslv.o(.data) for nPdOutputSize
+    cia402appl.o(i.CiA402_DummyMotionControl) refers to f2d.o(.text) for __aeabi_f2d
+    cia402appl.o(i.CiA402_DummyMotionControl) refers to dflti.o(.text) for __aeabi_i2d
+    cia402appl.o(i.CiA402_DummyMotionControl) refers to dmul.o(.text) for __aeabi_dmul
+    cia402appl.o(i.CiA402_DummyMotionControl) refers to dadd.o(.text) for __aeabi_dadd
+    cia402appl.o(i.CiA402_DummyMotionControl) refers to dfixi.o(.text) for __aeabi_d2iz
+    cia402appl.o(i.CiA402_Init) refers to memseta.o(.text) for __aeabi_memclr
+    cia402appl.o(i.CiA402_Init) refers to memcpya.o(.text) for __aeabi_memcpy
+    cia402appl.o(i.CiA402_Init) refers to malloc.o(i.malloc) for malloc
+    cia402appl.o(i.CiA402_Init) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.CiA402_Init) refers to cia402appl.o(.data) for DefCiA402ObjectValues
+    cia402appl.o(i.CiA402_LocalError) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.CiA402_StateMachine) refers to cia402appl.o(.bss) for LocalAxes
+    cia402appl.o(i.CiA402_StateMachine) refers to cia402appl.o(.data) for tmp
+    cia402appl.o(i.CiA402_StateMachine) refers to ecatslv.o(.data) for nAlStatus
+    cia402appl.o(i.Write0xF030) refers to cia402appl.o(.data) for sConfiguredModuleIdentList
+    cia402appl.o(i.Write0xF030) refers to cia402appl.o(.constdata) for asEntryDesc0xF030
+    cia402appl.o(i.Write0xF030) refers to ecatslv.o(.data) for nAlStatus
+    cia402appl.o(.data) refers to cia402appl.o(.constdata) for asPDOAssignEntryDesc
+    cia402appl.o(.data) refers to cia402appl.o(i.Write0xF030) for Write0xF030
     at32f435_437_adc.o(i.adc_reset) refers to at32f435_437_crm.o(i.crm_periph_reset) for crm_periph_reset
     at32f435_437_can.o(i.can_interrupt_flag_get) refers to at32f435_437_can.o(i.can_flag_get) for can_flag_get
     at32f435_437_can.o(i.can_message_receive) refers to at32f435_437_can.o(i.can_receive_fifo_release) for can_receive_fifo_release
@@ -253,16 +312,17 @@ Section Cross References
     coeappl.o(i.COE_Main) refers to sdoserv.o(.data) for pSdoPendFunc
     coeappl.o(i.COE_ObjDictionaryInit) refers to coeappl.o(i.AddObjectsToObjDictionary) for AddObjectsToObjDictionary
     coeappl.o(i.COE_ObjDictionaryInit) refers to coeappl.o(.data) for ObjDicList
+    coeappl.o(i.COE_ObjDictionaryInit) refers to cia402appl.o(.data) for ApplicationObjDic
     coeappl.o(i.COE_ObjInit) refers to coeappl.o(i.COE_ObjDictionaryInit) for COE_ObjDictionaryInit
     coeappl.o(i.COE_ObjInit) refers to coeappl.o(i.COE_ClearObjDictionary) for COE_ClearObjDictionary
-    coeappl.o(i.COE_ObjInit) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    coeappl.o(i.COE_ObjInit) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     coeappl.o(i.COE_ObjInit) refers to objdef.o(.bss) for sSyncManOutPar
     coeappl.o(i.COE_ObjInit) refers to objdef.o(.data) for bSyncSetByUser
     coeappl.o(i.COE_ObjInit) refers to sdoserv.o(.data) for u8PendingSdo
     coeappl.o(i.COE_ObjInit) refers to ecatslv.o(.data) for b32BitDc
     coeappl.o(i.COE_ObjInit) refers to coeappl.o(.data) for u32LastDc32Value
     coeappl.o(i.COE_RemoveDicEntry) refers to coeappl.o(.data) for ObjDicList
-    coeappl.o(i.COE_SyncTimeStamp) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    coeappl.o(i.COE_SyncTimeStamp) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     coeappl.o(i.COE_SyncTimeStamp) refers to ecatslv.o(.data) for b32BitDc
     coeappl.o(i.COE_SyncTimeStamp) refers to coeappl.o(.data) for u64Timestamp
     coeappl.o(i.COE_UpdateSyncErrorStatus) refers to objdef.o(.bss) for sSyncManOutPar
@@ -270,19 +330,22 @@ Section Cross References
     coeappl.o(i.Read0x10F8) refers to coeappl.o(i.COE_SyncTimeStamp) for COE_SyncTimeStamp
     coeappl.o(i.Read0x10F8) refers to memcpya.o(.text) for __aeabi_memcpy
     coeappl.o(i.Read0x10F8) refers to coeappl.o(.data) for u64Timestamp
-    coeappl.o(.data) refers to coeappl.o(.constdata) for asEntryDesc0x1600
-    coeappl.o(.data) refers to ssc-device1.o(.data) for OutputDataProcessDataMapping0x1600
+    coeappl.o(.data) refers to coeappl.o(.constdata) for sEntryDesc0x1000
     coeappl.o(.data) refers to objdef.o(.data) for sErrorSettings
     coeappl.o(.data) refers to coeappl.o(i.Read0x10F8) for Read0x10F8
     coeappl.o(.data) refers to objdef.o(.bss) for sSyncManOutPar
     ecatappl.o(i.ECAT_Application) refers to ecatappl.o(i.HandleCycleTimeMeasurement) for HandleCycleTimeMeasurement
-    ecatappl.o(i.ECAT_Application) refers to ssc-device1.o(i.APPL_Application) for APPL_Application
+    ecatappl.o(i.ECAT_Application) refers to cia402appl.o(i.APPL_Application) for APPL_Application
     ecatappl.o(i.ECAT_Application) refers to objdef.o(.bss) for sSyncManOutPar
     ecatappl.o(i.ECAT_Application) refers to ecatslv.o(.data) for nPdOutputSize
     ecatappl.o(i.ECAT_CheckTimer) refers to ecatslv.o(i.DC_CheckWatchdog) for DC_CheckWatchdog
     ecatappl.o(i.ECAT_CheckTimer) refers to ecatslv.o(.data) for bEcatWaitForAlControlRes
     ecatappl.o(i.ECAT_CheckTimer) refers to coeappl.o(.data) for u64Timestamp
-    ecatappl.o(i.GetSystemTimeDelay) refers to el9800hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
+    ecatappl.o(i.ESC_EepromAccess) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatappl.o(i.ESC_EepromAccess) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatappl.o(i.ESC_EepromAccess) refers to at32_esc_hw.o(i.HW_GetTimer) for HW_GetTimer
+    ecatappl.o(i.ESC_EepromWriteCRC) refers to ecatappl.o(i.ESC_EepromAccess) for ESC_EepromAccess
+    ecatappl.o(i.GetSystemTimeDelay) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatappl.o(i.GetSystemTimeDelay) refers to ecatappl.o(.data) for u32SystemTimeReadFailure
     ecatappl.o(i.HandleCycleTimeMeasurement) refers to ecatappl.o(i.GetSystemTimeDelay) for GetSystemTimeDelay
     ecatappl.o(i.HandleCycleTimeMeasurement) refers to ecatslv.o(.data) for bDcSyncActive
@@ -290,44 +353,41 @@ Section Cross References
     ecatappl.o(i.HandleCycleTimeMeasurement) refers to objdef.o(.bss) for sSyncManOutPar
     ecatappl.o(i.MainInit) refers to ecatslv.o(i.ECAT_Init) for ECAT_Init
     ecatappl.o(i.MainInit) refers to coeappl.o(i.COE_ObjInit) for COE_ObjInit
-    ecatappl.o(i.MainInit) refers to el9800hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
-    ecatappl.o(i.MainInit) refers to ecatappl.o(.data) for pAPPL_MainLoop
-    ecatappl.o(i.MainLoop) refers to el9800hw.o(i.HW_GetALEventRegister) for HW_GetALEventRegister
+    ecatappl.o(i.MainInit) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatappl.o(i.MainInit) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatappl.o(i.MainInit) refers to ecatappl.o(.data) for pAPPL_FoeRead
     ecatappl.o(i.MainLoop) refers to ecatappl.o(i.PDO_OutputMapping) for PDO_OutputMapping
     ecatappl.o(i.MainLoop) refers to ecatappl.o(i.ECAT_Application) for ECAT_Application
     ecatappl.o(i.MainLoop) refers to ecatappl.o(i.PDO_InputMapping) for PDO_InputMapping
-    ecatappl.o(i.MainLoop) refers to ecatappl.o(i.ECAT_CheckTimer) for ECAT_CheckTimer
     ecatappl.o(i.MainLoop) refers to coeappl.o(i.COE_SyncTimeStamp) for COE_SyncTimeStamp
     ecatappl.o(i.MainLoop) refers to ecatslv.o(i.ECAT_Main) for ECAT_Main
     ecatappl.o(i.MainLoop) refers to coeappl.o(i.COE_Main) for COE_Main
     ecatappl.o(i.MainLoop) refers to ecatslv.o(i.CheckIfEcatError) for CheckIfEcatError
+    ecatappl.o(i.MainLoop) refers to cia402appl.o(i.CiA402_StateMachine) for CiA402_StateMachine
     ecatappl.o(i.MainLoop) refers to ecatappl.o(.data) for bInitFinished
     ecatappl.o(i.MainLoop) refers to ecatslv.o(.data) for bEscIntEnabled
     ecatappl.o(i.MainLoop) refers to coeappl.o(.data) for u32CheckForDcOverrunCnt
-    ecatappl.o(i.PDI_Isr) refers to el9800hw.o(i.HW_GetALEventRegister_Isr) for HW_GetALEventRegister_Isr
     ecatappl.o(i.PDI_Isr) refers to ecatappl.o(i.PDO_OutputMapping) for PDO_OutputMapping
-    ecatappl.o(i.PDI_Isr) refers to el9800hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
+    ecatappl.o(i.PDI_Isr) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatappl.o(i.PDI_Isr) refers to ecatappl.o(i.ECAT_Application) for ECAT_Application
     ecatappl.o(i.PDI_Isr) refers to ecatappl.o(i.PDO_InputMapping) for PDO_InputMapping
     ecatappl.o(i.PDI_Isr) refers to coeappl.o(i.COE_UpdateSyncErrorStatus) for COE_UpdateSyncErrorStatus
     ecatappl.o(i.PDI_Isr) refers to ecatslv.o(.data) for bEscIntEnabled
     ecatappl.o(i.PDI_Isr) refers to objdef.o(.bss) for sSyncManOutPar
-    ecatappl.o(i.PDO_InputMapping) refers to el9800hw.o(i.HW_GetALEventRegister_Isr) for HW_GetALEventRegister_Isr
     ecatappl.o(i.PDO_InputMapping) refers to ecatappl.o(i.GetSystemTimeDelay) for GetSystemTimeDelay
-    ecatappl.o(i.PDO_InputMapping) refers to ssc-device1.o(i.APPL_InputMapping) for APPL_InputMapping
-    ecatappl.o(i.PDO_InputMapping) refers to el9800hw.o(i.HW_EscWriteIsr) for HW_EscWriteIsr
+    ecatappl.o(i.PDO_InputMapping) refers to cia402appl.o(i.APPL_InputMapping) for APPL_InputMapping
+    ecatappl.o(i.PDO_InputMapping) refers to at32_esc_hw.o(i.HW_EscWriteIsr) for HW_EscWriteIsr
     ecatappl.o(i.PDO_InputMapping) refers to objdef.o(.bss) for sSyncManOutPar
     ecatappl.o(i.PDO_InputMapping) refers to ecatappl.o(.bss) for aPdInputData
     ecatappl.o(i.PDO_InputMapping) refers to ecatslv.o(.data) for nPdInputSize
     ecatappl.o(i.PDO_OutputMapping) refers to ecatappl.o(i.GetSystemTimeDelay) for GetSystemTimeDelay
     ecatappl.o(i.PDO_OutputMapping) refers to ecatappl.o(i.HandleCycleTimeMeasurement) for HandleCycleTimeMeasurement
-    ecatappl.o(i.PDO_OutputMapping) refers to el9800hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
-    ecatappl.o(i.PDO_OutputMapping) refers to ssc-device1.o(i.APPL_OutputMapping) for APPL_OutputMapping
+    ecatappl.o(i.PDO_OutputMapping) refers to at32_esc_hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
+    ecatappl.o(i.PDO_OutputMapping) refers to cia402appl.o(i.APPL_OutputMapping) for APPL_OutputMapping
     ecatappl.o(i.PDO_OutputMapping) refers to objdef.o(.bss) for sSyncManOutPar
     ecatappl.o(i.PDO_OutputMapping) refers to ecatappl.o(.data) for u32MinCycleTimeStartValue
     ecatappl.o(i.PDO_OutputMapping) refers to ecatslv.o(.data) for nPdOutputSize
     ecatappl.o(i.PDO_OutputMapping) refers to ecatappl.o(.bss) for aPdOutputData
-    ecatappl.o(i.Sync0_Isr) refers to el9800hw.o(i.HW_GetALEventRegister_Isr) for HW_GetALEventRegister_Isr
     ecatappl.o(i.Sync0_Isr) refers to ecatappl.o(i.ECAT_Application) for ECAT_Application
     ecatappl.o(i.Sync0_Isr) refers to ecatappl.o(i.PDO_InputMapping) for PDO_InputMapping
     ecatappl.o(i.Sync0_Isr) refers to coeappl.o(i.COE_UpdateSyncErrorStatus) for COE_UpdateSyncErrorStatus
@@ -347,53 +407,74 @@ Section Cross References
     ecatcoe.o(i.COE_Init) refers to sdoserv.o(.data) for nSdoInfoFragmentsLeft
     ecatcoe.o(i.COE_ServiceInd) refers to sdoserv.o(i.SDOS_SdoInd) for SDOS_SdoInd
     ecatcoe.o(i.COE_ServiceInd) refers to sdoserv.o(i.SDOS_SdoInfoInd) for SDOS_SdoInfoInd
+    ecatfoe.o(i.FOE_ContinueInd) refers to mailbox.o(i.MBX_MailboxSendReq) for MBX_MailboxSendReq
+    ecatfoe.o(i.FOE_ContinueInd) refers to ecatfoe.o(.data) for pFoeSendStored
+    ecatfoe.o(i.FOE_Init) refers to ecatfoe.o(.data) for u16FileAccessState
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Read) for FOE_Read
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Write) for FOE_Write
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Data) for FOE_Data
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Ack) for FOE_Ack
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Error) for FOE_Error
+    ecatfoe.o(i.FOE_ServiceInd) refers to foeappl.o(i.FOE_Busy) for FOE_Busy
+    ecatfoe.o(i.FOE_ServiceInd) refers to malloc.o(i.free) for free
+    ecatfoe.o(i.FOE_ServiceInd) refers to mailbox.o(i.MBX_CopyToSendMailbox) for MBX_CopyToSendMailbox
+    ecatfoe.o(i.FOE_ServiceInd) refers to mailbox.o(i.MBX_MailboxSendReq) for MBX_MailboxSendReq
+    ecatfoe.o(i.FOE_ServiceInd) refers to ecatfoe.o(.data) for u16FileAccessState
+    ecatfoe.o(i.FOE_ServiceInd) refers to mailbox.o(.data) for u16SendMbxSize
+    ecatfoe.o(i.FOE_ServiceInd) refers to ecatslv.o(.data) for bBootMode
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.CheckSmSettings) for CheckSmSettings
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_GenerateMapping) for APPL_GenerateMapping
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_GenerateMapping) for APPL_GenerateMapping
+    ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.ResetALEventMask) for ResetALEventMask
+    ecatslv.o(i.AL_ControlInd) refers to mailbox.o(i.MBX_StartMailboxHandler) for MBX_StartMailboxHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StartMailboxHandler) for APPL_StartMailboxHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
+    ecatslv.o(i.AL_ControlInd) refers to mailbox.o(i.MBX_StopMailboxHandler) for MBX_StopMailboxHandler
+    ecatslv.o(i.AL_ControlInd) refers to bootmode.o(i.BL_Start) for BL_Start
+    ecatslv.o(i.AL_ControlInd) refers to bootmode.o(i.BL_Stop) for BL_Stop
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.BackToInitTransition) for BackToInitTransition
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.UpdateEEPROMLoadedState) for UpdateEEPROMLoadedState
-    ecatslv.o(i.AL_ControlInd) refers to mailbox.o(i.MBX_StartMailboxHandler) for MBX_StartMailboxHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StartMailboxHandler) for APPL_StartMailboxHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
-    ecatslv.o(i.AL_ControlInd) refers to mailbox.o(i.MBX_StopMailboxHandler) for MBX_StopMailboxHandler
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.StartInputHandler) for StartInputHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StartInputHandler) for APPL_StartInputHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StartInputHandler) for APPL_StartInputHandler
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.SetALEventMask) for SetALEventMask
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.StopInputHandler) for StopInputHandler
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.StartOutputHandler) for StartOutputHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StartOutputHandler) for APPL_StartOutputHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StartOutputHandler) for APPL_StartOutputHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.StopOutputHandler) for StopOutputHandler
-    ecatslv.o(i.AL_ControlInd) refers to ssc-device1.o(i.APPL_AckErrorInd) for APPL_AckErrorInd
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.APPL_AckErrorInd) for APPL_AckErrorInd
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.EnableSyncManChannel) for EnableSyncManChannel
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.DisableSyncManChannel) for DisableSyncManChannel
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(.data) for EsmTimeoutCounter
     ecatslv.o(i.AL_ControlInd) refers to mailbox.o(.data) for bMbxRunning
     ecatslv.o(i.AL_ControlInd) refers to ecatslv.o(i.SetALStatus) for SetALStatus
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
+    ecatslv.o(i.AL_ControlInd) refers to cia402appl.o(i.CiA402_LocalError) for CiA402_LocalError
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
     ecatslv.o(i.AL_ControlRes) refers to mailbox.o(i.MBX_StopMailboxHandler) for MBX_StopMailboxHandler
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
     ecatslv.o(i.AL_ControlRes) refers to ecatslv.o(i.StopInputHandler) for StopInputHandler
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
     ecatslv.o(i.AL_ControlRes) refers to ecatslv.o(i.StopOutputHandler) for StopOutputHandler
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StartMailboxHandler) for APPL_StartMailboxHandler
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StartInputHandler) for APPL_StartInputHandler
-    ecatslv.o(i.AL_ControlRes) refers to ssc-device1.o(i.APPL_StartOutputHandler) for APPL_StartOutputHandler
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StartMailboxHandler) for APPL_StartMailboxHandler
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StartInputHandler) for APPL_StartInputHandler
+    ecatslv.o(i.AL_ControlRes) refers to cia402appl.o(i.APPL_StartOutputHandler) for APPL_StartOutputHandler
     ecatslv.o(i.AL_ControlRes) refers to ecatslv.o(i.SetALStatus) for SetALStatus
     ecatslv.o(i.AL_ControlRes) refers to ecatslv.o(.data) for bEcatWaitForAlControlRes
     ecatslv.o(i.AL_ControlRes) refers to mailbox.o(.data) for bMbxRunning
     ecatslv.o(i.BackToInitTransition) refers to objdef.o(.data) for bSyncSetByUser
-    ecatslv.o(i.CheckIfEcatError) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.CheckIfEcatError) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.CheckIfEcatError) refers to ecatslv.o(i.AL_ControlInd) for AL_ControlInd
     ecatslv.o(i.CheckIfEcatError) refers to ecatslv.o(.data) for EcatWdValue
     ecatslv.o(i.CheckSmSettings) refers to ecatslv.o(i.GetSyncMan) for GetSyncMan
     ecatslv.o(i.CheckSmSettings) refers to ecatslv.o(.data) for nMaxEscAddress
+    ecatslv.o(i.DC_CheckWatchdog) refers to ecatslv.o(i.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ecatslv.o(i.DC_CheckWatchdog) refers to ecatslv.o(i.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
     ecatslv.o(i.DC_CheckWatchdog) refers to ecatslv.o(.data) for bDcSyncActive
     ecatslv.o(i.DC_CheckWatchdog) refers to objdef.o(.bss) for sSyncManOutPar
     ecatslv.o(i.DC_CheckWatchdog) refers to objdef.o(.data) for sErrorSettings
-    ecatslv.o(i.DisableSyncManChannel) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    ecatslv.o(i.DisableSyncManChannel) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    ecatslv.o(i.ECAT_Init) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.DisableSyncManChannel) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.DisableSyncManChannel) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.ECAT_Init) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.ECAT_Init) refers to ecatslv.o(i.UpdateEEPROMLoadedState) for UpdateEEPROMLoadedState
     ecatslv.o(i.ECAT_Init) refers to ecatslv.o(i.DisableSyncManChannel) for DisableSyncManChannel
     ecatslv.o(i.ECAT_Init) refers to mailbox.o(i.MBX_Init) for MBX_Init
@@ -402,39 +483,42 @@ Section Cross References
     ecatslv.o(i.ECAT_Init) refers to ecatslv.o(i.ResetALEventMask) for ResetALEventMask
     ecatslv.o(i.ECAT_Init) refers to ecatslv.o(.data) for nMaxSyncMan
     ecatslv.o(i.ECAT_Main) refers to mailbox.o(i.MBX_Main) for MBX_Main
-    ecatslv.o(i.ECAT_Main) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    ecatslv.o(i.ECAT_Main) refers to el9800hw.o(i.HW_GetALEventRegister) for HW_GetALEventRegister
+    ecatslv.o(i.ECAT_Main) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.ECAT_Main) refers to ecatslv.o(i.AL_ControlInd) for AL_ControlInd
     ecatslv.o(i.ECAT_Main) refers to ecatslv.o(i.AL_ControlRes) for AL_ControlRes
-    ecatslv.o(i.ECAT_Main) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.ECAT_Main) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
     ecatslv.o(i.ECAT_Main) refers to mailbox.o(i.MBX_MailboxReadInd) for MBX_MailboxReadInd
     ecatslv.o(i.ECAT_Main) refers to mailbox.o(i.MBX_MailboxRepeatReq) for MBX_MailboxRepeatReq
     ecatslv.o(i.ECAT_Main) refers to mailbox.o(i.MBX_CheckAndCopyMailbox) for MBX_CheckAndCopyMailbox
     ecatslv.o(i.ECAT_Main) refers to mailbox.o(.data) for bMbxRunning
     ecatslv.o(i.ECAT_Main) refers to ecatslv.o(.data) for bEcatWaitForAlControlRes
-    ecatslv.o(i.ECAT_StateChange) refers to ssc-device1.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
+    ecatslv.o(i.ECAT_StateChange) refers to cia402appl.o(i.APPL_StopMailboxHandler) for APPL_StopMailboxHandler
     ecatslv.o(i.ECAT_StateChange) refers to mailbox.o(i.MBX_StopMailboxHandler) for MBX_StopMailboxHandler
-    ecatslv.o(i.ECAT_StateChange) refers to ssc-device1.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
+    ecatslv.o(i.ECAT_StateChange) refers to cia402appl.o(i.APPL_StopInputHandler) for APPL_StopInputHandler
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(i.StopInputHandler) for StopInputHandler
-    ecatslv.o(i.ECAT_StateChange) refers to ssc-device1.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
+    ecatslv.o(i.ECAT_StateChange) refers to cia402appl.o(i.APPL_StopOutputHandler) for APPL_StopOutputHandler
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(i.StopOutputHandler) for StopOutputHandler
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(i.SetALEventMask) for SetALEventMask
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(i.SetALStatus) for SetALStatus
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(i.AL_ControlInd) for AL_ControlInd
     ecatslv.o(i.ECAT_StateChange) refers to ecatslv.o(.data) for bEcatWaitForAlControlRes
     ecatslv.o(i.ECAT_StateChange) refers to mailbox.o(.data) for bMbxRunning
-    ecatslv.o(i.EnableSyncManChannel) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    ecatslv.o(i.EnableSyncManChannel) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    ecatslv.o(i.GetSyncMan) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.EnableSyncManChannel) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.EnableSyncManChannel) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.GetSyncMan) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.GetSyncMan) refers to ecatslv.o(.data) for SyncManInfo
-    ecatslv.o(i.ResetALEventMask) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    ecatslv.o(i.ResetALEventMask) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    ecatslv.o(i.SetALEventMask) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    ecatslv.o(i.SetALEventMask) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    ecatslv.o(i.SetALStatus) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.ResetALEventMask) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.ResetALEventMask) refers to ecatslv.o(i.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ecatslv.o(i.ResetALEventMask) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.ResetALEventMask) refers to ecatslv.o(i.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    ecatslv.o(i.SetALEventMask) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.SetALEventMask) refers to ecatslv.o(i.__NVIC_DisableIRQ) for __NVIC_DisableIRQ
+    ecatslv.o(i.SetALEventMask) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
+    ecatslv.o(i.SetALEventMask) refers to ecatslv.o(i.__NVIC_EnableIRQ) for __NVIC_EnableIRQ
+    ecatslv.o(i.SetALStatus) refers to at32_esc_hw.o(i.HW_EscWrite) for HW_EscWrite
     ecatslv.o(i.SetALStatus) refers to ecatslv.o(.data) for nAlStatus
     ecatslv.o(i.StartInputHandler) refers to ecatslv.o(i.GetSyncMan) for GetSyncMan
-    ecatslv.o(i.StartInputHandler) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.StartInputHandler) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.StartInputHandler) refers to objdef.o(.bss) for sSyncManOutPar
     ecatslv.o(i.StartInputHandler) refers to ecatslv.o(.data) for u16ALEventMask
     ecatslv.o(i.StartInputHandler) refers to mailbox.o(.data) for u16EscAddrSendMbx
@@ -449,54 +533,33 @@ Section Cross References
     ecatslv.o(i.StopInputHandler) refers to objdef.o(.bss) for sSyncManOutPar
     ecatslv.o(i.StopInputHandler) refers to objdef.o(.data) for bSyncSetByUser
     ecatslv.o(i.StopOutputHandler) refers to ecatslv.o(.data) for bEcatFirstOutputsReceived
-    ecatslv.o(i.UpdateEEPROMLoadedState) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    ecatslv.o(i.UpdateEEPROMLoadedState) refers to at32_esc_hw.o(i.HW_EscRead) for HW_EscRead
     ecatslv.o(i.UpdateEEPROMLoadedState) refers to ecatslv.o(.data) for EepromLoaded
-    el9800hw.o(i.AddressingEsc) refers to at32f435_437_gpio.o(i.gpio_bits_reset) for gpio_bits_reset
-    el9800hw.o(i.AddressingEsc) refers to el9800hw.o(i.RxTxSpiData) for RxTxSpiData
-    el9800hw.o(i.AddressingEsc) refers to el9800hw.o(.data) for EscALEvent
-    el9800hw.o(i.GetInterruptRegister) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    el9800hw.o(i.HW_EscRead) refers to el9800hw.o(i.AddressingEsc) for AddressingEsc
-    el9800hw.o(i.HW_EscRead) refers to el9800hw.o(i.RxTxSpiData) for RxTxSpiData
-    el9800hw.o(i.HW_EscRead) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
-    el9800hw.o(i.HW_EscReadIsr) refers to el9800hw.o(i.AddressingEsc) for AddressingEsc
-    el9800hw.o(i.HW_EscReadIsr) refers to el9800hw.o(i.RxTxSpiData) for RxTxSpiData
-    el9800hw.o(i.HW_EscReadIsr) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
-    el9800hw.o(i.HW_EscWrite) refers to el9800hw.o(i.AddressingEsc) for AddressingEsc
-    el9800hw.o(i.HW_EscWrite) refers to el9800hw.o(i.RxTxSpiData) for RxTxSpiData
-    el9800hw.o(i.HW_EscWrite) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
-    el9800hw.o(i.HW_EscWriteIsr) refers to el9800hw.o(i.AddressingEsc) for AddressingEsc
-    el9800hw.o(i.HW_EscWriteIsr) refers to el9800hw.o(i.RxTxSpiData) for RxTxSpiData
-    el9800hw.o(i.HW_EscWriteIsr) refers to at32f435_437_gpio.o(i.gpio_bits_set) for gpio_bits_set
-    el9800hw.o(i.HW_GetALEventRegister) refers to el9800hw.o(i.GetInterruptRegister) for GetInterruptRegister
-    el9800hw.o(i.HW_GetALEventRegister) refers to el9800hw.o(.data) for EscALEvent
-    el9800hw.o(i.HW_GetALEventRegister_Isr) refers to el9800hw.o(i.ISR_GetInterruptRegister) for ISR_GetInterruptRegister
-    el9800hw.o(i.HW_GetALEventRegister_Isr) refers to el9800hw.o(.data) for EscALEvent
-    el9800hw.o(i.HW_Init) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    el9800hw.o(i.HW_Init) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    el9800hw.o(i.ISR_GetInterruptRegister) refers to el9800hw.o(i.HW_EscReadIsr) for HW_EscReadIsr
-    el9800hw.o(i.RxTxSpiData) refers to at32f435_437_spi.o(i.spi_i2s_flag_get) for spi_i2s_flag_get
-    el9800hw.o(i.RxTxSpiData) refers to at32f435_437_spi.o(i.spi_i2s_data_transmit) for spi_i2s_data_transmit
-    el9800hw.o(i.RxTxSpiData) refers to at32f435_437_spi.o(i.spi_i2s_data_receive) for spi_i2s_data_receive
-    mailbox.o(i.MBX_CheckAndCopyMailbox) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
+    foeappl.o(i.FOE_Ack) refers to ecatappl.o(.data) for pAPPL_FoeReadData
+    foeappl.o(i.FOE_Ack) refers to ecatfoe.o(.data) for u16FoeMaxSendBlockSize
+    foeappl.o(i.FOE_Busy) refers to foeappl.o(i.FOE_Ack) for FOE_Ack
+    foeappl.o(i.FOE_Data) refers to mailbox.o(.data) for u16ReceiveMbxSize
+    foeappl.o(i.FOE_Data) refers to ecatappl.o(.data) for pAPPL_FoeWriteData
+    foeappl.o(i.FOE_Error) refers to ecatappl.o(.data) for pAPPL_FoeError
+    foeappl.o(i.FOE_Read) refers to ecatappl.o(.data) for pAPPL_FoeRead
+    foeappl.o(i.FOE_Read) refers to ecatfoe.o(.data) for u16FoeMaxSendBlockSize
+    foeappl.o(i.FOE_Write) refers to ecatappl.o(.data) for pAPPL_FoeWrite
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to malloc.o(i.malloc) for malloc
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to mailbox.o(i.MBX_MailboxSendReq) for MBX_MailboxSendReq
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to malloc.o(i.free) for free
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to mailbox.o(i.MBX_MailboxWriteInd) for MBX_MailboxWriteInd
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to mailbox.o(.data) for u16EscAddrReceiveMbx
     mailbox.o(i.MBX_CheckAndCopyMailbox) refers to ecatslv.o(.data) for u16dummy
-    mailbox.o(i.MBX_CopyToSendMailbox) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
-    mailbox.o(i.MBX_CopyToSendMailbox) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
     mailbox.o(i.MBX_CopyToSendMailbox) refers to memcpya.o(.text) for __aeabi_memcpy
     mailbox.o(i.MBX_CopyToSendMailbox) refers to ecatslv.o(.data) for nAlStatus
     mailbox.o(i.MBX_CopyToSendMailbox) refers to mailbox.o(.data) for bMbxRunning
-    mailbox.o(i.MBX_Init) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    mailbox.o(i.MBX_Init) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
     mailbox.o(i.MBX_Init) refers to mailbox.o(.data) for u16ReceiveMbxSize
     mailbox.o(i.MBX_Init) refers to mailbox.o(.bss) for sMbxReceiveQueue
     mailbox.o(i.MBX_MailboxReadInd) refers to malloc.o(i.free) for free
     mailbox.o(i.MBX_MailboxReadInd) refers to mailbox.o(i.MBX_CopyToSendMailbox) for MBX_CopyToSendMailbox
     mailbox.o(i.MBX_MailboxReadInd) refers to mailbox.o(i.GetOutOfMbxQueue) for GetOutOfMbxQueue
     mailbox.o(i.MBX_MailboxReadInd) refers to ecatcoe.o(i.COE_ContinueInd) for COE_ContinueInd
+    mailbox.o(i.MBX_MailboxReadInd) refers to ecatfoe.o(i.FOE_ContinueInd) for FOE_ContinueInd
     mailbox.o(i.MBX_MailboxReadInd) refers to mailbox.o(.data) for bSendMbxIsFull
     mailbox.o(i.MBX_MailboxReadInd) refers to mailbox.o(.bss) for sMbxSendQueue
     mailbox.o(i.MBX_MailboxRepeatReq) refers to ecatslv.o(i.DisableSyncManChannel) for DisableSyncManChannel
@@ -524,15 +587,17 @@ Section Cross References
     mailbox.o(i.MBX_StartMailboxHandler) refers to malloc.o(i.malloc) for malloc
     mailbox.o(i.MBX_StartMailboxHandler) refers to malloc.o(i.free) for free
     mailbox.o(i.MBX_StartMailboxHandler) refers to mailbox.o(.data) for u16ReceiveMbxSize
+    mailbox.o(i.MBX_StartMailboxHandler) refers to ecatfoe.o(.data) for u16FoeMaxSendBlockSize
     mailbox.o(i.MBX_StopMailboxHandler) refers to ecatslv.o(i.DisableSyncManChannel) for DisableSyncManChannel
     mailbox.o(i.MBX_StopMailboxHandler) refers to malloc.o(i.free) for free
     mailbox.o(i.MBX_StopMailboxHandler) refers to sdoserv.o(i.SODS_ClearPendingResponse) for SODS_ClearPendingResponse
-    mailbox.o(i.MBX_StopMailboxHandler) refers to el9800hw.o(i.HW_EscRead) for HW_EscRead
-    mailbox.o(i.MBX_StopMailboxHandler) refers to el9800hw.o(i.HW_EscWrite) for HW_EscWrite
+    mailbox.o(i.MBX_StopMailboxHandler) refers to ecatfoe.o(i.FOE_Init) for FOE_Init
     mailbox.o(i.MBX_StopMailboxHandler) refers to mailbox.o(i.GetOutOfMbxQueue) for GetOutOfMbxQueue
     mailbox.o(i.MBX_StopMailboxHandler) refers to mailbox.o(.data) for bMbxRunning
     mailbox.o(i.MBX_StopMailboxHandler) refers to mailbox.o(.bss) for sMbxReceiveQueue
     mailbox.o(i.MailboxServiceInd) refers to ecatcoe.o(i.COE_ServiceInd) for COE_ServiceInd
+    mailbox.o(i.MailboxServiceInd) refers to ecatfoe.o(i.FOE_ServiceInd) for FOE_ServiceInd
+    mailbox.o(i.MailboxServiceInd) refers to ecatslv.o(.data) for bBootMode
     objdef.o(i.CheckSyncTypeValue) refers to ecatslv.o(.data) for nPdOutputSize
     objdef.o(i.CheckSyncTypeValue) refers to objdef.o(.bss) for sSyncManOutPar
     objdef.o(i.OBJ_GetDesc) refers to strlen.o(.text) for strlen
@@ -570,7 +635,7 @@ Section Cross References
     sdoserv.o(i.SDOS_SdoInd) refers to sdoserv.o(i.SdoRes) for SdoRes
     sdoserv.o(i.SDOS_SdoInd) refers to sdoserv.o(.data) for bSdoInWork
     sdoserv.o(i.SDOS_SdoInd) refers to mailbox.o(.data) for u16SendMbxSize
-    sdoserv.o(i.SDOS_SdoInfoInd) refers to memcpya.o(.text) for __aeabi_memcpy4
+    sdoserv.o(i.SDOS_SdoInfoInd) refers to memcpya.o(.text) for __aeabi_memcpy
     sdoserv.o(i.SDOS_SdoInfoInd) refers to objdef.o(i.OBJ_GetNoOfObjects) for OBJ_GetNoOfObjects
     sdoserv.o(i.SDOS_SdoInfoInd) refers to objdef.o(i.OBJ_GetObjectList) for OBJ_GetObjectList
     sdoserv.o(i.SDOS_SdoInfoInd) refers to objdef.o(i.OBJ_GetObjectHandle) for OBJ_GetObjectHandle
@@ -603,9 +668,6 @@ Section Cross References
     sdoserv.o(i.SdoUploadSegmentInd) refers to malloc.o(i.free) for free
     sdoserv.o(i.SdoUploadSegmentInd) refers to sdoserv.o(.data) for bSdoSegLastToggle
     sdoserv.o(i.SdoUploadSegmentInd) refers to mailbox.o(.data) for u16SendMbxSize
-    ssc-device1.o(i.APPL_GenerateMapping) refers to objdef.o(i.OBJ_GetObjectHandle) for OBJ_GetObjectHandle
-    ssc-device1.o(i.APPL_GenerateMapping) refers to objdef.o(i.OBJ_GetEntryOffset) for OBJ_GetEntryOffset
-    ssc-device1.o(i.APPL_GenerateMapping) refers to ssc-device1.o(.data) for sRxPDOassign
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
@@ -647,6 +709,17 @@ Section Cross References
     mallocra.o(i.__realloc$memalign) refers to mvars.o(.data) for __microlib_freelist
     mallocra.o(i.internal_alloc) refers to memcpya.o(.text) for __aeabi_memcpy
     mallocra.o(i.internal_alloc) refers to mvars.o(.data) for __microlib_freelist
+    dadd.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dflti.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dfixi.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixi.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    f2d.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
     entry2.o(.ARM.Collect$$$$00002712) refers to startup_at32f435_437.o(STACK) for __initial_sp
     entry2.o(__vectab_stack_and_reset_area) refers to startup_at32f435_437.o(STACK) for __initial_sp
@@ -654,6 +727,8 @@ Section Cross References
     entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
     entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(i.main) for main
     entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(i.main) for main
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
     init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
 
 
@@ -687,6 +762,16 @@ Removing Unused input sections from the image.
     Removing wk_gpio.o(.rev16_text), (4 bytes).
     Removing wk_gpio.o(.revsh_text), (4 bytes).
     Removing wk_gpio.o(.rrx_text), (6 bytes).
+    Removing at32_esc_hw.o(.rev16_text), (4 bytes).
+    Removing at32_esc_hw.o(.revsh_text), (4 bytes).
+    Removing at32_esc_hw.o(.rrx_text), (6 bytes).
+    Removing at32_esc_hw.o(i.HW_ClearTimer), (12 bytes).
+    Removing at32_esc_hw.o(i.HW_GetTimer), (12 bytes).
+    Removing at32_esc_hw.o(i.HW_Init), (2 bytes).
+    Removing cia402appl.o(.rev16_text), (4 bytes).
+    Removing cia402appl.o(.revsh_text), (4 bytes).
+    Removing cia402appl.o(.rrx_text), (6 bytes).
+    Removing cia402appl.o(i.CiA402_DeallocateAxis), (120 bytes).
     Removing at32f435_437_acc.o(.rev16_text), (4 bytes).
     Removing at32f435_437_acc.o(.revsh_text), (4 bytes).
     Removing at32f435_437_acc.o(.rrx_text), (6 bytes).
@@ -1434,130 +1519,49 @@ Removing Unused input sections from the image.
     Removing at32f435_437_xmc.o(i.xmc_sdram_refresh_counter_set), (24 bytes).
     Removing at32f435_437_xmc.o(i.xmc_sdram_reset), (52 bytes).
     Removing at32f435_437_xmc.o(i.xmc_sdram_status_get), (28 bytes).
-    Removing startup_at32f435_437.o(HEAP), (1024 bytes).
     Removing system_at32f435_437.o(.rev16_text), (4 bytes).
     Removing system_at32f435_437.o(.revsh_text), (4 bytes).
     Removing system_at32f435_437.o(.rrx_text), (6 bytes).
+    Removing bootmode.o(.rev16_text), (4 bytes).
+    Removing bootmode.o(.revsh_text), (4 bytes).
+    Removing bootmode.o(.rrx_text), (6 bytes).
+    Removing bootmode.o(i.BL_Data), (6 bytes).
+    Removing bootmode.o(i.BL_StartDownload), (2 bytes).
     Removing coeappl.o(.rev16_text), (4 bytes).
     Removing coeappl.o(.revsh_text), (4 bytes).
     Removing coeappl.o(.rrx_text), (6 bytes).
-    Removing coeappl.o(i.AddObjectsToObjDictionary), (40 bytes).
-    Removing coeappl.o(i.COE_AddObjectToDic), (144 bytes).
-    Removing coeappl.o(i.COE_ClearObjDictionary), (36 bytes).
-    Removing coeappl.o(i.COE_GetObjectDictionary), (12 bytes).
-    Removing coeappl.o(i.COE_Main), (188 bytes).
-    Removing coeappl.o(i.COE_ObjDictionaryInit), (48 bytes).
-    Removing coeappl.o(i.COE_ObjInit), (252 bytes).
-    Removing coeappl.o(i.COE_RemoveDicEntry), (68 bytes).
-    Removing coeappl.o(i.COE_SyncTimeStamp), (120 bytes).
-    Removing coeappl.o(i.Read0x10F8), (80 bytes).
-    Removing coeappl.o(.constdata), (1401 bytes).
-    Removing coeappl.o(.data), (876 bytes).
+    Removing coeappl.o(i.COE_UpdateSyncErrorStatus), (92 bytes).
     Removing ecatappl.o(.rev16_text), (4 bytes).
     Removing ecatappl.o(.revsh_text), (4 bytes).
     Removing ecatappl.o(.rrx_text), (6 bytes).
     Removing ecatappl.o(i.ECAT_CheckTimer), (132 bytes).
-    Removing ecatappl.o(i.MainInit), (172 bytes).
-    Removing ecatappl.o(i.MainLoop), (204 bytes).
+    Removing ecatappl.o(i.ESC_EepromAccess), (470 bytes).
+    Removing ecatappl.o(i.ESC_EepromWriteCRC), (138 bytes).
+    Removing ecatappl.o(i.PDI_Isr), (280 bytes).
     Removing ecatappl.o(i.Sync0_Isr), (308 bytes).
     Removing ecatappl.o(i.Sync1_Isr), (60 bytes).
     Removing ecatcoe.o(.rev16_text), (4 bytes).
     Removing ecatcoe.o(.revsh_text), (4 bytes).
     Removing ecatcoe.o(.rrx_text), (6 bytes).
-    Removing ecatcoe.o(i.COE_ContinueInd), (72 bytes).
-    Removing ecatcoe.o(i.COE_Init), (20 bytes).
-    Removing ecatcoe.o(i.COE_ServiceInd), (72 bytes).
-    Removing ecatcoe.o(.data), (4 bytes).
+    Removing ecatfoe.o(.rev16_text), (4 bytes).
+    Removing ecatfoe.o(.revsh_text), (4 bytes).
+    Removing ecatfoe.o(.rrx_text), (6 bytes).
     Removing ecatslv.o(.rev16_text), (4 bytes).
     Removing ecatslv.o(.revsh_text), (4 bytes).
     Removing ecatslv.o(.rrx_text), (6 bytes).
-    Removing ecatslv.o(i.AL_ControlInd), (1128 bytes).
-    Removing ecatslv.o(i.AL_ControlRes), (544 bytes).
-    Removing ecatslv.o(i.BackToInitTransition), (12 bytes).
-    Removing ecatslv.o(i.CheckIfEcatError), (148 bytes).
-    Removing ecatslv.o(i.CheckSmSettings), (640 bytes).
-    Removing ecatslv.o(i.DC_CheckWatchdog), (268 bytes).
-    Removing ecatslv.o(i.DisableSyncManChannel), (52 bytes).
-    Removing ecatslv.o(i.ECAT_Init), (292 bytes).
-    Removing ecatslv.o(i.ECAT_Main), (348 bytes).
+    Removing ecatslv.o(i.DC_CheckWatchdog), (272 bytes).
     Removing ecatslv.o(i.ECAT_StateChange), (324 bytes).
-    Removing ecatslv.o(i.EnableSyncManChannel), (50 bytes).
-    Removing ecatslv.o(i.GetSyncMan), (28 bytes).
-    Removing ecatslv.o(i.ResetALEventMask), (46 bytes).
-    Removing ecatslv.o(i.SetALEventMask), (46 bytes).
-    Removing ecatslv.o(i.SetALStatus), (76 bytes).
-    Removing ecatslv.o(i.StartInputHandler), (1568 bytes).
-    Removing ecatslv.o(i.StartOutputHandler), (84 bytes).
-    Removing ecatslv.o(i.StopInputHandler), (224 bytes).
-    Removing ecatslv.o(i.StopOutputHandler), (20 bytes).
-    Removing ecatslv.o(i.UpdateEEPROMLoadedState), (68 bytes).
-    Removing el9800hw.o(.rev16_text), (4 bytes).
-    Removing el9800hw.o(.revsh_text), (4 bytes).
-    Removing el9800hw.o(.rrx_text), (6 bytes).
-    Removing el9800hw.o(i.GetInterruptRegister), (14 bytes).
-    Removing el9800hw.o(i.HW_EscRead), (236 bytes).
-    Removing el9800hw.o(i.HW_EscWrite), (236 bytes).
-    Removing el9800hw.o(i.HW_GetALEventRegister), (16 bytes).
-    Removing el9800hw.o(i.HW_Init), (64 bytes).
-    Removing el9800hw.o(i.HW_Release), (2 bytes).
+    Removing foeappl.o(.rev16_text), (4 bytes).
+    Removing foeappl.o(.revsh_text), (4 bytes).
+    Removing foeappl.o(.rrx_text), (6 bytes).
     Removing mailbox.o(.rev16_text), (4 bytes).
     Removing mailbox.o(.revsh_text), (4 bytes).
     Removing mailbox.o(.rrx_text), (6 bytes).
-    Removing mailbox.o(i.GetOutOfMbxQueue), (46 bytes).
-    Removing mailbox.o(i.MBX_CheckAndCopyMailbox), (284 bytes).
-    Removing mailbox.o(i.MBX_CopyToSendMailbox), (216 bytes).
-    Removing mailbox.o(i.MBX_Init), (204 bytes).
-    Removing mailbox.o(i.MBX_MailboxReadInd), (168 bytes).
-    Removing mailbox.o(i.MBX_MailboxRepeatReq), (104 bytes).
-    Removing mailbox.o(i.MBX_MailboxSendReq), (148 bytes).
-    Removing mailbox.o(i.MBX_MailboxWriteInd), (124 bytes).
-    Removing mailbox.o(i.MBX_Main), (80 bytes).
-    Removing mailbox.o(i.MBX_StartMailboxHandler), (204 bytes).
-    Removing mailbox.o(i.MBX_StopMailboxHandler), (280 bytes).
-    Removing mailbox.o(i.MailboxServiceInd), (34 bytes).
-    Removing mailbox.o(i.PutInMbxQueue), (44 bytes).
-    Removing mailbox.o(.bss), (104 bytes).
-    Removing mailbox.o(.data), (33 bytes).
     Removing objdef.o(.rev16_text), (4 bytes).
     Removing objdef.o(.revsh_text), (4 bytes).
     Removing objdef.o(.rrx_text), (6 bytes).
-    Removing objdef.o(i.CheckSyncTypeValue), (260 bytes).
-    Removing objdef.o(i.OBJ_CopyNumberToString), (60 bytes).
-    Removing objdef.o(i.OBJ_GetDesc), (216 bytes).
-    Removing objdef.o(i.OBJ_GetEntryDesc), (38 bytes).
-    Removing objdef.o(i.OBJ_GetEntryOffset), (262 bytes).
-    Removing objdef.o(i.OBJ_GetNoOfObjects), (100 bytes).
-    Removing objdef.o(i.OBJ_GetObjDesc), (8 bytes).
-    Removing objdef.o(i.OBJ_GetObjectHandle), (32 bytes).
-    Removing objdef.o(i.OBJ_GetObjectLength), (156 bytes).
-    Removing objdef.o(i.OBJ_GetObjectList), (188 bytes).
-    Removing objdef.o(i.OBJ_Read), (1140 bytes).
-    Removing objdef.o(i.OBJ_Write), (1310 bytes).
-    Removing objdef.o(.constdata), (32 bytes).
     Removing sdoserv.o(.rev16_text), (4 bytes).
     Removing sdoserv.o(.revsh_text), (4 bytes).
     Removing sdoserv.o(.rrx_text), (6 bytes).
-    Removing sdoserv.o(i.SDOS_SdoInd), (1112 bytes).
-    Removing sdoserv.o(i.SDOS_SdoInfoInd), (740 bytes).
-    Removing sdoserv.o(i.SDOS_SdoRes), (236 bytes).
-    Removing sdoserv.o(i.SODS_ClearPendingResponse), (176 bytes).
-    Removing sdoserv.o(i.SdoDownloadSegmentInd), (676 bytes).
-    Removing sdoserv.o(i.SdoRes), (224 bytes).
-    Removing sdoserv.o(i.SdoUploadSegmentInd), (416 bytes).
-    Removing sdoserv.o(.bss), (16 bytes).
-    Removing sdoserv.o(.constdata), (120 bytes).
-    Removing sdoserv.o(.data), (60 bytes).
-    Removing ssc-device1.o(.rev16_text), (4 bytes).
-    Removing ssc-device1.o(.revsh_text), (4 bytes).
-    Removing ssc-device1.o(.rrx_text), (6 bytes).
-    Removing ssc-device1.o(i.APPL_AckErrorInd), (2 bytes).
-    Removing ssc-device1.o(i.APPL_GenerateMapping), (268 bytes).
-    Removing ssc-device1.o(i.APPL_StartInputHandler), (6 bytes).
-    Removing ssc-device1.o(i.APPL_StartMailboxHandler), (4 bytes).
-    Removing ssc-device1.o(i.APPL_StartOutputHandler), (4 bytes).
-    Removing ssc-device1.o(i.APPL_StopInputHandler), (4 bytes).
-    Removing ssc-device1.o(i.APPL_StopMailboxHandler), (4 bytes).
-    Removing ssc-device1.o(i.APPL_StopOutputHandler), (4 bytes).
-    Removing ssc-device1.o(.data), (38 bytes).
 
-898 unused section(s) (total 52516 bytes) removed from the image.
+827 unused section(s) (total 32936 bytes) removed from the image.

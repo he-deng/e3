@@ -196,9 +196,9 @@ V4.00 ECAT 7: The return values for the AL-StatusCode were changed to UINT16
 #include "mailbox.h"
 #include "ecatcoe.h"
 #include "objdef.h"
-//#include "cia402appl.h"
+#include "cia402appl.h"
 
-//#include "cf11xx_device_hwinit.h"
+#include "at32_esc_hw.h"
 /*--------------------------------------------------------------------------------------
 ------
 ------    local Types and Defines

@@ -26,8 +26,8 @@
 
 /* includes ------------------------------------------------------------------*/
 #include "at32f435_437_int.h"
-//#include "el9800hw.h"
-
+#include "at32_esc_hw.h"
+extern volatile uint16_t HW_EcatTimer;
 /* private includes ----------------------------------------------------------*/
 /* add user code begin private includes */
 
@@ -311,6 +311,7 @@ void TMR7_GLOBAL_IRQHandler(void)
     /* clear flag */
     tmr_flag_clear(TMR7, TMR_OVF_FLAG);
     /* add user code end TMR7_TMR_OVF_FLAG */
+    HW_EcatTimer++;
   }
 
   /* add user code begin TMR7_GLOBAL_IRQ 1 */

@@ -52,7 +52,12 @@ extern "C" {
 
 /* exported macro ------------------------------------------------------------*/
 /* add user code begin exported macro */
+#define ESC_SPI                 SPI2
+#define ESC_CS_PORT             SPI2_CS_GPIO_PORT
+#define ESC_CS_PIN              SPI2_CS_PIN
 
+#define ESC_CS_LOW()            gpio_bits_reset(ESC_CS_PORT, ESC_CS_PIN)
+#define ESC_CS_HIGH()           gpio_bits_set(ESC_CS_PORT, ESC_CS_PIN)
 /* add user code end exported macro */
 
 /* exported functions ------------------------------------------------------- */
