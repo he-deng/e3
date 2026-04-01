@@ -1,0 +1,15 @@
+.\objects\mailbox.o: ..\SSC_402\mailbox.c
+.\objects\mailbox.o: ..\SSC_402\ecat_def.h
+.\objects\mailbox.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\mailbox.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\mailbox.o: ..\SSC_402\ecatslv.h
+.\objects\mailbox.o: ..\SSC_402\esc.h
+.\objects\mailbox.o: ..\SSC_402\mailbox.h
+.\objects\mailbox.o: ..\SSC_402\ecatcoe.h
+.\objects\mailbox.o: ..\SSC_402\mailbox.h
+.\objects\mailbox.o: ..\SSC_402\sdoserv.h
+.\objects\mailbox.o: ..\SSC_402\ecatcoe.h
+.\objects\mailbox.o: ..\SSC_402\mailbox.h
+.\objects\mailbox.o: ..\SSC_402\ecatfoe.h
+.\objects\mailbox.o: ..\SSC_402\esc.h
+.\objects\mailbox.o: ..\SSC_402\mailbox.h

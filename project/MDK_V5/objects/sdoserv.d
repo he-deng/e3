@@ -1,0 +1,10 @@
+.\objects\sdoserv.o: ..\SSC_402\sdoserv.c
+.\objects\sdoserv.o: ..\SSC_402\ecat_def.h
+.\objects\sdoserv.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\sdoserv.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\sdoserv.o: ..\SSC_402\ecatslv.h
+.\objects\sdoserv.o: ..\SSC_402\esc.h
+.\objects\sdoserv.o: ..\SSC_402\objdef.h
+.\objects\sdoserv.o: ..\SSC_402\sdoserv.h
+.\objects\sdoserv.o: ..\SSC_402\ecatcoe.h
+.\objects\sdoserv.o: ..\SSC_402\mailbox.h

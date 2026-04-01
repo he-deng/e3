@@ -1,0 +1,11 @@
+.\objects\coeappl.o: ..\SSC_402\coeappl.c
+.\objects\coeappl.o: ..\SSC_402\ecat_def.h
+.\objects\coeappl.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\coeappl.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\coeappl.o: ..\SSC_402\ecatslv.h
+.\objects\coeappl.o: ..\SSC_402\esc.h
+.\objects\coeappl.o: ..\SSC_402\coeappl.h
+.\objects\coeappl.o: ..\SSC_402\objdef.h
+.\objects\coeappl.o: ..\SSC_402\sdoserv.h
+.\objects\coeappl.o: ..\SSC_402\ecatcoe.h
+.\objects\coeappl.o: ..\SSC_402\mailbox.h

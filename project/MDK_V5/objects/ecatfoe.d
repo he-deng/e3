@@ -1,0 +1,10 @@
+.\objects\ecatfoe.o: ..\SSC_402\ecatfoe.c
+.\objects\ecatfoe.o: ..\SSC_402\ecat_def.h
+.\objects\ecatfoe.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\ecatfoe.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\ecatfoe.o: ..\SSC_402\ecatslv.h
+.\objects\ecatfoe.o: ..\SSC_402\esc.h
+.\objects\ecatfoe.o: ..\SSC_402\ecatfoe.h
+.\objects\ecatfoe.o: ..\SSC_402\esc.h
+.\objects\ecatfoe.o: ..\SSC_402\mailbox.h
+.\objects\ecatfoe.o: ..\SSC_402\foeappl.h
