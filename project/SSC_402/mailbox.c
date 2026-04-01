@@ -143,7 +143,7 @@ V4.07 ECAT 1: The sources for SPI and MCI were merged (in ecat_def.h<br>
 /* ECATCHANGE_END(V5.12) MBX3*/
 #include "ecatfoe.h"
 
-//#include "cf11xx_device_hwinit.h"
+#include "at32_esc_hw.h"
 /*--------------------------------------------------------------------------------------
 ------
 ------    internal Types and Defines

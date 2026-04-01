@@ -30,7 +30,7 @@
 #define SSC_VERSION_MAJOR 5
 #define SSC_VERSION_MINOR 12
 
-#define PDI_IRQ                  EXINT0_IRQn
+#define PDI_IRQ                  EXINT9_5_IRQn
 #define DISABLE_ESC_INT()        NVIC_DisableIRQ(PDI_IRQ)
 #define ENABLE_ESC_INT()         NVIC_EnableIRQ(PDI_IRQ)
 

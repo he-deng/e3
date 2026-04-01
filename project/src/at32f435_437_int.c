@@ -237,7 +237,8 @@ void EXINT0_IRQHandler(void)
     /* add user code begin EXINT_LINE_0 */
     /* clear flag */
     exint_flag_clear(EXINT_LINE_0);
-    /* add user code end EXINT_LINE_0 */ 
+    /* add user code end EXINT_LINE_0 */
+    Sync0_Isr(); 
   }
 
   /* add user code begin EXINT0_IRQ 1 */
@@ -262,6 +263,7 @@ void EXINT1_IRQHandler(void)
     /* clear flag */
     exint_flag_clear(EXINT_LINE_1);
     /* add user code end EXINT_LINE_1 */ 
+    Sync1_Isr();
   }
 
   /* add user code begin EXINT1_IRQ 1 */
@@ -286,6 +288,7 @@ void EXINT9_5_IRQHandler(void)
     /* clear flag */
     exint_flag_clear(EXINT_LINE_5);
     /* add user code end EXINT_LINE_5 */ 
+    PDI_Isr();
   }
 
   /* add user code begin EXINT9_5_IRQ 1 */

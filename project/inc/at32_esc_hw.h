@@ -24,8 +24,6 @@
 #define HW_EscWriteDWordIsr(DWordValue, Address) HW_EscWrite((MEM_ADDR*)&DWordValue,(UINT32)Address,4) /**< \brief Interrupt specific 32Bit ESC write access*/
 
 
-
-
 // 声明外部调用的硬件初始化和读写函数
 void HW_Init(void);
 void HW_EscRead(MEM_ADDR *pData, uint16_t Address, uint16_t Len);
@@ -36,5 +34,8 @@ void HW_EscWriteIsr(MEM_ADDR *pData, uint16_t Address, uint16_t Len);
 // 提供给协议栈使用的定时器 Tick 获取函数 (毫秒级)
 uint16_t HW_GetTimer(void);
 void HW_ClearTimer(void);
+
+uint16_t HW_GetALEventRegister(void);
+uint16_t HW_GetALEventRegister_Isr(void);
 
 #endif /* _EL9800HW_H_ */

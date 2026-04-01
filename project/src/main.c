@@ -122,7 +122,10 @@ int main(void)
   while(1)
   {
     /* add user code begin 3 */
+		PDI_Isr();    // 处理主站发来的状态机切换和数据
+        Sync0_Isr();
     MainLoop();
+		
     /* add user code end 3 */
   }
 }

@@ -96,3 +96,19 @@ void HW_ClearTimer(void)
 {
     HW_EcatTimer = 0;
 }
+
+uint16_t HW_GetALEventRegister(void)
+{
+    uint16_t alEvent = 0;
+    // 读取 ESC 的 0x0220 地址，长度为 2 字节 (16 bit)
+    HW_EscRead((MEM_ADDR *)&alEvent, 0x0220, 2);
+    return alEvent;
+}
+
+uint16_t HW_GetALEventRegister_Isr(void)
+{
+    uint16_t alEvent = 0;
+    // 中断中的专用读取
+    HW_EscReadIsr((MEM_ADDR *)&alEvent, 0x0220, 2);
+    return alEvent;
+}
